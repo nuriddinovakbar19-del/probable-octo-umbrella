@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="UZJOB — O'zbekistondagi ish izlovchilar va ish beruvchilar uchun zamonaviy ish platformasi.">
+  <title>UZJOB — Ish toping. Kasb toping. Kelajak quring.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container nav">
+      <a class="logo" href="#home"><span>UZ</span>JOB</a>
+      <nav>
+        <a href="#home" data-i18n="navHome">Bosh sahifa</a>
+        <a href="#jobs" data-i18n="navJobs">Vakansiyalar</a>
+        <a href="#categories" data-i18n="navCategories">Kasblar</a>
+        <a href="#how" data-i18n="navHow">Qanday ishlaydi?</a>
+      </nav>
+      <div class="actions">
+        <select id="language" aria-label="Language">
+          <option value="uz">O‘zbek</option>
+          <option value="ru">Русский</option>
+          <option value="en">English</option>
+        </select>
+        <button id="themeToggle" class="icon-btn" aria-label="Theme">☾</button>
+        <button id="postJobBtn" class="btn primary" data-i18n="postJob">Vakansiya joylash</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">🇺🇿 UZBEKISTAN JOB MARKET</div>
+          <h1 data-i18n="heroTitle">O‘zingizga mos <span>ishni toping.</span></h1>
+          <p data-i18n="heroText">O‘zbekiston bo‘ylab turli kasblar, kompaniyalar va imkoniyatlarni bitta qulay platformada toping.</p>
+          <div class="hero-stats">
+            <div><b id="jobCount">12</b><small data-i18n="jobsCount">ta vakansiya</small></div>
+            <div><b>18</b><small data-i18n="cities">ta shahar</small></div>
+            <div><b>100%</b><small data-i18n="free">bepul qidiruv</small></div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-top"><span class="live"></span> <span data-i18n="liveJobs">Yangi vakansiyalar</span></div>
+          <div class="mini-job"><div class="company-icon blue">IT</div><div><b>Frontend Developer</b><small>TechUz • Toshkent</small></div><strong>$900</strong></div>
+          <div class="mini-job"><div class="company-icon green">ED</div><div><b>English Teacher</b><small>Edu Center • Samarqand</small></div><strong>6–10 mln</strong></div>
+          <div class="mini-job"><div class="company-icon orange">MK</div><div><b>Marketing Manager</b><small>MarketPro • Toshkent</small></div><strong>8–15 mln</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-wrap">
+      <div class="container search-box">
+        <div class="field"><label data-i18n="searchLabel">Nimani qidiryapsiz?</label><input id="searchInput" type="search" placeholder="Kasb, lavozim yoki kompaniya..." data-i18n-placeholder="searchPlaceholder"></div>
+        <div class="field"><label data-i18n="locationLabel">Joylashuv</label>
+          <select id="locationFilter">
+            <option value="" data-i18n="allLocations">Barcha joylar</option>
+            <option>Toshkent</option><option>Samarqand</option><option>Buxoro</option><option>Andijon</option><option>Namangan</option><option>Farg‘ona</option><option>Navoiy</option><option>Qashqadaryo</option><option>Jizzax</option>
+          </select>
+        </div>
+        <div class="field"><label data-i18n="typeLabel">Ish turi</label>
+          <select id="typeFilter">
+            <option value="" data-i18n="allTypes">Barchasi</option><option value="full" data-i18n="fullTime">To‘liq stavka</option><option value="part" data-i18n="partTime">Yarim stavka</option><option value="remote" data-i18n="remote">Masofaviy</option><option value="intern" data-i18n="intern">Stajirovka</option>
+          </select>
+        </div>
+        <button id="searchBtn" class="btn primary search-btn" data-i18n="search">Qidirish</button>
+      </div>
+    </section>
+
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">KASBLAR</span><h2 data-i18n="popularCategories">Mashhur yo‘nalishlar</h2></div><a href="#jobs" class="text-link" data-i18n="viewAll">Barchasini ko‘rish →</a></div>
+        <div class="categories" id="categoriesGrid"></div>
+      </div>
+    </section>
+
+    <section id="jobs" class="section jobs-section">
+      <div class="container">
+        <div class="section-head"><div><span class="eyebrow">VACANCIES</span><h2 data-i18n="latestJobs">So‘nggi vakansiyalar</h2></div><span id="resultInfo" class="result-info"></span></div>
+        <div id="jobsGrid" class="jobs-grid"></div>
+        <div id="emptyState" class="empty hidden"><div>🔎</div><h3 data-i18n="nothingFound">Hech narsa topilmadi</h3><p data-i18n="tryAgain">Qidiruv yoki filtrlarni o‘zgartirib ko‘ring.</p></div>
+      </div>
+    </section>
+
+    <section id="how" class="section how-section">
+      <div class="container">
+        <div class="section-head center"><div><span class="eyebrow">3 QADAM</span><h2 data-i18n="howTitle">Ish topish juda oson</h2></div></div>
+        <div class="steps">
+          <div class="step"><span>01</span><div class="step-icon">🔎</div><h3 data-i18n="step1Title">Qidiring</h3><p data-i18n="step1Text">Kasbingiz va shaharingizni tanlab mos vakansiyalarni toping.</p></div>
+          <div class="step"><span>02</span><div class="step-icon">📄</div><h3 data-i18n="step2Title">Ariza yuboring</h3><p data-i18n="step2Text">Rezyume va aloqa ma’lumotlaringiz bilan murojaat qiling.</p></div>
+          <div class="step"><span>03</span><div class="step-icon">🚀</div><h3 data-i18n="step3Title">Ishni boshlang</h3><p data-i18n="step3Text">Ish beruvchi bilan bog‘laning va yangi karyerangizni boshlang.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><a class="logo" href="#home"><span>UZ</span>JOB</a><p data-i18n="footerText">O‘zbekiston uchun zamonaviy ish topish platformasi.</p></div>
+      <div><b data-i18n="footerFor">Foydalanuvchilar uchun</b><a href="#jobs" data-i18n="navJobs">Vakansiyalar</a><a href="#categories" data-i18n="navCategories">Kasblar</a></div>
+      <div><b data-i18n="footerCompany">Kompaniya</b><a href="#how" data-i18n="navHow">Qanday ishlaydi?</a><a href="#" id="contactBtn" data-i18n="contact">Aloqa</a></div>
+    </div>
+    <div class="copyright">© 2026 UZJOB. Developer: Nuriddinov Akbar
+    </div>
+  </footer>
+
+  <div id="jobModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <div id="postModal" class="modal hidden">
+    <div class="modal-card">
+      <button class="close" data-close>×</button>
+      <h2 data-i18n="postTitle">Vakansiya joylash</h2>
+      <p data-i18n="postText">Demo sifatida vakansiya ma’lumotlarini kiriting. Ma’lumot brauzeringizda saqlanadi.</p>
+      <form id="postForm">
+        <input required name="title" placeholder="Lavozim" data-i18n-placeholder="positionPlaceholder">
+        <input required name="company" placeholder="Kompaniya" data-i18n-placeholder="companyPlaceholder">
+        <input required name="location" placeholder="Shahar" data-i18n-placeholder="cityPlaceholder">
+        <input required name="salary" placeholder="Maosh" data-i18n-placeholder="salaryPlaceholder">
+        <select name="type"><option value="full" data-i18n="fullTime">To‘liq stavka</option><option value="part" data-i18n="partTime">Yarim stavka</option><option value="remote" data-i18n="remote">Masofaviy</option></select>
+        <textarea name="description" required placeholder="Ish haqida qisqacha..." data-i18n-placeholder="descriptionPlaceholder"></textarea>
+        <button class="btn primary" type="submit" data-i18n="publish">Joylash</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
